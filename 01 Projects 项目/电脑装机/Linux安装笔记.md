@@ -80,3 +80,5 @@ https://flathub.org/repo/flathub.flatpakrepo
 当然，建议直接换一个中科大的源。
 
 至于之后为什么安装好以后找不到Readest，答案是，需要重启。
+### Wallpaper Engine
+壁纸引擎试过了，没有一个比较好的解决方案。目前大部分的方式都是使用一些插件运行wallpaper engine,但是实际上是会出现较多较麻烦的Bug,建议还是算了。
