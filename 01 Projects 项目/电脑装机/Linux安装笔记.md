@@ -209,6 +209,24 @@ export SSH_AUTH_SOCK="$HOME/snap/bitwarden/current/.bitwarden-ssh-agent.sock"
 echo 'export SSH_AUTH_SOCK="$HOME/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock"' >> ~/.bashrc
 source ~/.bashrc
 ```
+因为遭遇到了不同的软件似乎无法统一读取ssh的情况，推荐将`SSH_AUTH_SOCK` 设置为整个 Plasma Session 的环境变量。
+原因是因为：仅将 `SSH_AUTH_SOCK` 写入 `~/.bashrc` 时，Bash 终端可以正常使用 Bitwarden SSH Agent，但从 KDE 应用菜单启动的 Obsidian、VS Code 等 GUI 应用不一定会读取 `~/.bashrc`
+```
+# 创建变量
+mkdir -p ~/.config/plasma-workspace/env
+nano ~/.config/plasma-workspace/env/bitwarden-ssh-agent.sh
+# 写入
+export SSH_AUTH_SOCK="$HOME/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock"
+# 重启
+sudo reboot
+```
+重启之后再次检查：
+```
+echo "$SSH_AUTH_SOCK"
+ssh-add -L
+ssh -T git@github.com
+```
+如果均正常，则说明 Bitwarden SSH Agent 已经进入 KDE 桌面会话。
 ### Readest的flatapk无法安装
 没有为flathub添加必备的源导致的。
 ```
