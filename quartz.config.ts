@@ -21,9 +21,10 @@ const config: QuartzConfig = {
       fontOrigin: "googleFonts",
       cdnCaching: true,
       typography: {
-        header: "Noto Serif SC",
-        body: "Noto Sans SC",
-        code: "JetBrains Mono",
+        title: { name: "Cormorant Garamond", weights: [500, 600], includeItalic: false },
+        header: { name: "Noto Serif SC", weights: [500, 600], includeItalic: false },
+        body: { name: "Inter", weights: [400, 500, 600], includeItalic: true },
+        code: { name: "JetBrains Mono", weights: [400, 500], includeItalic: false },
       },
       colors: {
         lightMode: {

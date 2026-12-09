@@ -1,3 +1,211 @@
 @use "./base.scss";
 
-// put your custom CSS here!
+// Refined typography, CJK fallbacks, and compact vertical rhythm
+html {
+  --titleFont: "Cormorant Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --headerFont: "Noto Serif SC", "Songti SC", "Source Han Serif SC", Georgia, serif;
+  --bodyFont: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --codeFont: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+body {
+  font-family: var(--bodyFont);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+// Brand title in left sidebar
+.page-title {
+  font-family: var(--titleFont);
+  font-size: 1.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  margin: 0;
+}
+
+// Compact top alignment & sidebar breathing room
+.page > #quartz-body {
+  & .sidebar {
+    gap: 1rem;
+    padding: 2.25rem 1.75rem 2rem 1.75rem;
+  }
+
+  & .page-header {
+    margin-top: 2.25rem;
+  }
+}
+
+// Calm sans-serif breadcrumbs
+.breadcrumb-container {
+  margin: 0 0 0.4rem 0;
+  gap: 0.35rem;
+  font-family: var(--bodyFont);
+  font-size: 0.82rem;
+
+  .breadcrumb-element {
+    gap: 0.35rem;
+
+    a {
+      font-weight: 400;
+      color: var(--gray);
+
+      &:hover {
+        color: var(--secondary);
+      }
+    }
+
+    p {
+      color: var(--gray);
+      opacity: 0.6;
+    }
+  }
+}
+
+// Clear editorial heading hierarchy (no bulky 700 serif, in-note H1 <= page title)
+h1.article-title {
+  font-family: var(--headerFont);
+  font-size: 1.85rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  margin: 0.5rem 0 0 0;
+  color: var(--dark);
+}
+
+.content-meta {
+  margin-top: 0.4rem;
+  margin-bottom: 0;
+  font-family: var(--bodyFont);
+  font-size: 0.84rem;
+  color: var(--gray);
+}
+
+.page article {
+  font-size: 0.96rem;
+  line-height: 1.82;
+
+  & > h1 {
+    font-family: var(--headerFont);
+    font-size: 1.48rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-top: 1.75rem;
+    margin-bottom: 0.7rem;
+  }
+
+  & > h2 {
+    font-family: var(--headerFont);
+    font-size: 1.26rem;
+    font-weight: 600;
+    line-height: 1.42;
+    margin-top: 1.6rem;
+    margin-bottom: 0.65rem;
+  }
+
+  & > h3 {
+    font-family: var(--headerFont);
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.45;
+    margin-top: 1.35rem;
+    margin-bottom: 0.5rem;
+  }
+
+  & > h4,
+  & > h5,
+  & > h6 {
+    font-family: var(--bodyFont);
+    font-weight: 600;
+  }
+
+  p,
+  li {
+    line-height: 1.82;
+  }
+
+  a.internal {
+    font-weight: 500;
+    padding: 0.04rem 0.3rem;
+    border-radius: 4px;
+  }
+}
+
+// Clean sans-serif sidebar section headings & Explorer file tree
+.explorer button.desktop-explorer h2,
+.graph > h3,
+.toc .toc-header h3,
+.backlinks > h3 {
+  font-family: var(--bodyFont);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--darkgray);
+}
+
+.folder-container {
+  & div > button,
+  & div > button span,
+  & div > a {
+    font-family: var(--bodyFont);
+    font-size: 0.89rem;
+    font-weight: 500;
+    line-height: 1.68;
+    color: var(--dark);
+    transition: color 0.18s ease;
+  }
+
+  & div > button:hover span,
+  & div > a:hover {
+    color: var(--secondary);
+  }
+}
+
+.folder-icon {
+  color: var(--gray);
+}
+
+.explorer-content {
+  margin-top: 0.45rem;
+
+  & ul li > a {
+    font-family: var(--bodyFont);
+    font-size: 0.86rem;
+    font-weight: 400;
+    line-height: 1.68;
+    color: var(--darkgray);
+    opacity: 0.86;
+
+    &:hover {
+      opacity: 1;
+      color: var(--secondary);
+    }
+
+    &.active {
+      opacity: 1;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+  }
+}
+
+// TOC & Backlinks typography
+.toc ul.toc-content.overflow > li > a,
+.backlinks > ul > li > a {
+  font-family: var(--bodyFont);
+  font-size: 0.86rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.backlinks > ul > li > a {
+  color: var(--secondary);
+  font-weight: 500;
+}
+
+footer {
+  margin-bottom: 2.5rem;
+  font-size: 0.84rem;
+}
