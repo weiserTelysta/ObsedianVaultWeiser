@@ -1,0 +1,15 @@
+{
+  "name": "weiser-notes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:docs": "node scripts/prepare-docs.mjs",
+    "docs:dev": "npm run prepare:docs && vitepress dev .vitepress-docs",
+    "docs:build": "npm run prepare:docs && vitepress build .vitepress-docs",
+    "docs:preview": "vitepress preview .vitepress-docs"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.3"
+  }
+}
