@@ -1,4 +1,4 @@
-name: Deploy Obsidian Notes to GitHub Pages
+name: Deploy Obsidian Vault with Quartz
 
 on:
   push:
@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
@@ -29,12 +31,12 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Install dependencies
         run: npm ci
-      - name: Build VitePress docs
-        run: npm run docs:build
+      - name: Build Quartz site
+        run: npm run build:site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .vitepress-docs/.vitepress/dist
+          path: .quartz-public
 
   deploy:
     environment:

@@ -1,4 +1,7 @@
 .obsidian/
 .DS_Store
 node_modules/
-.vitepress-docs/
+.quartz-cache/
+.quartz-content/
+.quartz-public/
+public/
