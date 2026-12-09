@@ -10,6 +10,7 @@
     "docs:preview": "vitepress preview .vitepress-docs"
   },
   "devDependencies": {
+    "@vue/theme": "^2.4.0",
     "vitepress": "^1.6.3"
   }
 }
